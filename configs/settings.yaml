@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────
+#  Autonomous Self-Learning AI Agent — Configuration
+# ─────────────────────────────────────────────────────────────────
+
+# Learning setup
+domain: python
+goal: "Learn Python Data Structures and Algorithms"
+cycles: 3
+topics_per_cycle: 3
+questions_per_topic: 4
+
+# LLM backend config
+llm:
+  backend: ollama                       # "ollama" | "groq"
+  ollama_model: llama3.2:3b             # model name from: ollama list
+  ollama_base_url: http://localhost:11434
+  groq_model: llama-3.3-70b-versatile   # Groq Llama model
+  temperature: 0.7
+  max_tokens: 2048
+  fallback_to_groq: true                # if ollama offline → switch to groq
+
+# Web search
+search:
+  max_urls: 5                           # URLs to fetch per topic
+  timeout: 10                           # HTTP request timeout (seconds)
+
+# Text chunking
+ingestion:
+  chunk_size: 500                       # tokens per chunk
+  chunk_overlap: 50                     # overlap between chunks
+
+# Retrieval
+retrieval:
+  top_k: 5                              # chunks to retrieve per topic
+  embedding_model: all-MiniLM-L6-v2    # sentence-transformers model
+
+# Storage paths (relative to project root)
+paths:
+  vector_db: data/vector_db
+  logs: data/logs
+  state: data/state
+  notes: data/notes
+  quizzes: data/quizzes
